@@ -30,6 +30,7 @@ mod l10n;
 mod lock_or_recover;
 #[cfg(feature = "desktop")]
 mod log_file;
+mod log_graph;
 mod markdown;
 #[cfg(feature = "desktop")]
 mod merge_scroll;
