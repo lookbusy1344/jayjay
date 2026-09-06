@@ -20,6 +20,8 @@ pub(crate) struct ToolbarActivity {
     pub(crate) read_only: bool,
     pub(crate) is_refreshing: bool,
     pub(crate) refresh: RefreshMode,
+    /// True while a graph-load session's cancellation has been requested but not yet observed.
+    pub(crate) is_canceling_refresh: bool,
     pub(crate) is_fetching: bool,
     pub(crate) is_pushing: bool,
     /// Lines under the Pull tooltip's title.

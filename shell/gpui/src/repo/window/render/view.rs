@@ -560,6 +560,7 @@ impl RepoWindow {
             read_only: vm.repo.as_ref().is_some_and(|repo| repo.is_read_only()),
             is_refreshing: vm.loading.refresh_indicator,
             refresh: vm.refresh_mode(),
+            is_canceling_refresh: vm.loading.graph_session_canceling,
             is_fetching,
             is_pushing: self.sync_activity.is_pushing(),
             pull_status,
