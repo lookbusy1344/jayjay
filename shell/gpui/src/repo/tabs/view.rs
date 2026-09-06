@@ -84,7 +84,7 @@ impl RepoTabs {
     ) -> Entity<RepoWindow> {
         self.closed.retain(|closed| *closed != path);
         let tab = cx.new(|cx| {
-            let mut view = RepoWindow::new(path, cx);
+            let mut view = RepoWindow::new_async(path, cx);
             view.boot(cx);
             view
         });
