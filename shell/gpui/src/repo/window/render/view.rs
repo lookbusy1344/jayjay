@@ -545,6 +545,7 @@ impl RepoWindow {
         let activity = ToolbarActivity {
             is_refreshing: vm.loading.refresh_indicator,
             refresh: vm.refresh_mode(),
+            is_canceling_refresh: vm.loading.graph_session_canceling,
             is_fetching: self.sync_activity.is_fetching(),
             is_pushing: self.sync_activity.is_pushing(),
         };
