@@ -25,6 +25,7 @@ use self::entry::{
     compute_review_identity, first_diff_content, materialize_diff_content, source_values,
 };
 use super::Repo;
+use super::resolve::ChangeInfoContext;
 use super::support::block_on_result;
 
 pub(super) struct TreePair {
@@ -137,7 +138,12 @@ impl Repo {
     fn commit_trees(&self, rev: &str) -> JayResult<(TreePair, ChangeInfo)> {
         let repo = self.get_repo();
         let commit = self.resolve_commit(&repo, rev)?;
-        let info = self.commit_to_change_info(&repo, &commit, &self.immutability(&repo))?;
+        let info = self.commit_to_change_info(
+            &repo,
+            &commit,
+            &self.immutability(&repo),
+            ChangeInfoContext::default(),
+        )?;
         Ok((self.parent_tree_pair(repo, &commit)?, info))
     }
 
@@ -152,7 +158,12 @@ impl Repo {
         let repo = self.get_repo();
         let from_commit = self.resolve_commit(&repo, from_rev)?;
         let to_commit = self.resolve_commit(&repo, to_rev)?;
-        let info = self.commit_to_change_info(&repo, &to_commit, &self.immutability(&repo))?;
+        let info = self.commit_to_change_info(
+            &repo,
+            &to_commit,
+            &self.immutability(&repo),
+            ChangeInfoContext::default(),
+        )?;
         Ok((TreePair::between(repo, &from_commit, &to_commit), info))
     }
 
