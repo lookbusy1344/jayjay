@@ -83,6 +83,7 @@ extension RepoViewModel {
         selections: [DiffEditFileSelection],
         ignoreWhitespace: Bool
     ) {
+        cancelGraphLoadForMutation()
         lastInternalMutationAt = Date()
         runRepoTask {
             try $0.applyDiffSelection(
@@ -135,6 +136,7 @@ extension RepoViewModel {
         content: String,
         completion: @escaping @MainActor (String?) -> Void
     ) {
+        cancelGraphLoadForMutation()
         lastInternalMutationAt = Date()
         runRepoTask {
             try $0.applyConflictEditor(rev: rev, data: data, content: content)
@@ -152,6 +154,7 @@ extension RepoViewModel {
         content: String,
         completion: @escaping @MainActor (Bool) -> Void
     ) {
+        cancelGraphLoadForMutation()
         lastInternalMutationAt = Date()
         runRepoTask {
             try $0.applyWorkingCopyFileEditor(data: data, content: content)

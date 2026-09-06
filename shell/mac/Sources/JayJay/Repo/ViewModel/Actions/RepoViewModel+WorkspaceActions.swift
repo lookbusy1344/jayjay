@@ -38,6 +38,7 @@ extension RepoViewModel {
 
     @MainActor
     func forgetWorkspace(_ workspace: WorkspaceInfo, deleteFromDisk: Bool) async -> Bool {
+        cancelGraphLoadForMutation()
         lastInternalMutationAt = Date()
         let warning: String?
         do {
