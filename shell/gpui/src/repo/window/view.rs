@@ -862,6 +862,7 @@ fn observe_view_model(vm: &Entity<RepoViewModel>, cx: &mut Context<RepoWindow>) 
         this.sync_diff_edit_loaded_files(cx);
         this.sync_commit_box_from_working_copy(cx);
         this.open_pending_conflict_editor(cx);
+        this.apply_pending_focus_reveal(cx);
         cx.notify();
     })
     .detach();
