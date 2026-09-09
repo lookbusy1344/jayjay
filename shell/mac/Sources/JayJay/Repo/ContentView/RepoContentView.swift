@@ -41,7 +41,7 @@ struct RepoContentView: View {
     @Environment(\.accessibilityReduceMotion) var reduceMotion
     @Environment(\.appearsActive) var appearsActive
 
-    var body: some View {
+    private var observedContent: some View {
         contentLayout
             .frame(minWidth: 800, minHeight: 500)
             .environment(diffCommands)
@@ -57,6 +57,7 @@ struct RepoContentView: View {
                         case .newWorkspace: modal = .workspaceCreate
                         case .pullRequestImport: modal = .pullRequestImport
                         case .restoreOperation: restorableOperation.map(restoreOperation)
+                        case .focusSelectedChange: viewModel.focusSelectedChange()
                     }
                 }
                 menuCoordinator.viewModel = viewModel
@@ -87,6 +88,7 @@ struct RepoContentView: View {
                 ActiveRepoTracker.shared.register(
                     repoPath: viewModel.repoPath, settings: settings, handler: menuCoordinator
                 )
+                updateFocusMenuEligibility()
                 // Defeat AppKit auto-focus on CommitBox so j/k nav works on cold launch.
                 if !hasResetInitialFocus {
                     hasResetInitialFocus = true
@@ -122,6 +124,12 @@ struct RepoContentView: View {
                 appearsActive: appearsActive,
                 notifications: notifications
             ))
+            .onChange(of: viewModel.selectedChangeId) { updateFocusMenuEligibility() }
+            .onChange(of: viewModel.focusedRevision) { updateFocusMenuEligibility() }
+            .onChange(of: viewModel.pendingDagReveal) { _, request in
+                guard let request else { return }
+                viewModel.dagRevealRequest = request
+            }
             .onChange(of: viewModel.workspaceVanished) { _, vanished in
                 guard vanished else { return }
                 let repoPath = viewModel.repoPath
@@ -129,6 +137,10 @@ struct RepoContentView: View {
                     await windowManager.withWorkspaceRemoval(at: repoPath) {}
                 }
             }
+    }
+
+    var body: some View {
+        observedContent
             .toolbar { toolbarContent }
             // The system otherwise fills the toolbar with its own background once a pane has toggled.
             .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
@@ -277,5 +289,15 @@ struct RepoContentView: View {
     /// Alerts deliberately don't suspend: pausing on an error would make dismissal re-run the failing refresh.
     private var backgroundRefreshSuspended: Bool {
         modal != nil || detailInteractionActive
+    }
+
+    private func updateFocusMenuEligibility() {
+        let canFocus = viewModel.selectedChangeId != nil
+            && viewModel.selectedChangeId != viewModel.focusedRevision
+        menuCoordinator.canFocusSelectedChange = canFocus
+        ActiveRepoTracker.shared.updateFocusEligibility(
+            repoPath: viewModel.repoPath,
+            canFocus: canFocus
+        )
     }
 }
