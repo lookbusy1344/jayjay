@@ -3,15 +3,16 @@ use std::path::PathBuf;
 use gpui::{App, AppContext, Menu, MenuItem, PathPromptOptions};
 
 use super::actions::{
-    ClearRecentRepositories, CloneRepository, FilterByRevset, FocusSelectedChange, NewWorkspace,
-    NewWorkspaceFromPullRequest, OpenAbout, OpenBookmarkManager, OpenCommandPalette, OpenFind,
-    OpenJujutsuDocumentation, OpenKeyboardShortcuts, OpenOverview, OpenRecentRepository,
-    OpenRemoteRepository, OpenRepoInEditor, OpenRepoInTerminal, OpenRepository, OpenSettings,
-    OpenSshRepository, OpenUserGuide, Quit, ReconnectSsh, RedoOperation, ReportIssue, ResetZoom,
+    ClearRecentRepositories, CloneRepository, FilterByRevset, FocusSelectedChange,
+    HideSelectedExpandedRevisions, NewWorkspace, NewWorkspaceFromPullRequest, OpenAbout,
+    OpenBookmarkManager, OpenCommandPalette, OpenFind, OpenJujutsuDocumentation,
+    OpenKeyboardShortcuts, OpenOverview, OpenRecentRepository, OpenRemoteRepository,
+    OpenRepoInEditor, OpenRepoInTerminal, OpenRepository, OpenSettings, OpenSshRepository,
+    OpenUserGuide, Quit, ReconnectSsh, RedoOperation, ReportIssue, ResetZoom,
     RestoreSelectedOperation, RevealLogs, SendFeedback, ShowRepoInFileManager,
-    ToggleHideGitLfsFiles, ToggleIgnoreWhitespace, ToggleOperationLog, ToggleReviewMode,
-    ToggleSideBySideDiff, ToggleSidebar, ToggleStatusBar, ToggleTreeFileList, UndoOperation,
-    ZoomIn, ZoomOut,
+    ShowSelectedElidedRevisions, ToggleHideGitLfsFiles, ToggleIgnoreWhitespace, ToggleOperationLog,
+    ToggleReviewMode, ToggleSideBySideDiff, ToggleSidebar, ToggleStatusBar, ToggleTreeFileList,
+    UndoOperation, ZoomIn, ZoomOut,
 };
 use super::config::{self, AppConfig, current};
 use super::repositories::repository_name;
@@ -90,6 +91,14 @@ fn app_menus(cx: &mut App) -> Vec<Menu> {
             MenuItem::action(
                 jayjay_i18n::menu::hide_unrelated_changes(),
                 FocusSelectedChange,
+            ),
+            MenuItem::action(
+                jayjay_i18n::menu::show_elided_revisions(),
+                ShowSelectedElidedRevisions,
+            ),
+            MenuItem::action(
+                jayjay_i18n::menu::hide_expanded_revisions(),
+                HideSelectedExpandedRevisions,
             ),
             MenuItem::action(jayjay_i18n::menu::bookmark_manager(), OpenBookmarkManager),
             MenuItem::action(jayjay_i18n::menu::repo_overview(), OpenOverview),
