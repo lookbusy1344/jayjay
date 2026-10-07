@@ -12,7 +12,7 @@ final class RepositoryMenuHandlerStub: RepositoryMenuHandler {
     }
 
     func performShortcut(_: AppShortcut) {}
-    var canFocusSelectedChange = false
+    var graphMenuEligibility = GraphMenuEligibility.none
     func showCommandPalette() {}
     func showRevsetFilter() {}
     func showBookmarkManager() {}
@@ -30,4 +30,6 @@ final class RepositoryMenuHandlerStub: RepositoryMenuHandler {
     func undoOperation() {}
     func redoOperation() {}
     func focusSelectedChange() {}
+    func showSelectedElidedRevisions() {}
+    func hideSelectedExpandedRevisions() {}
 }
